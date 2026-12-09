@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="LifeDrop Agency — Hospital Blood Support Network for remote, tribal, and agency rural areas. Find blood storage units, SOS requests, and local volunteer donors." />
+  <title>LifeDrop Agency — Hospital Blood Support Network</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="LifeDrop Agency Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2.5C12 2.5 5.5 10.1 5.5 14.8C5.5 18.5 8.4 21.5 12 21.5C15.6 21.5 18.5 18.5 18.5 14.8C18.5 10.1 12 2.5 12 2.5Z" fill="#C81E2B"/>
+            <path d="M9.6 15.2C9.6 17 10.8 18.3 12.2 18.6" stroke="#FCA5A5" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">LifeDrop Agency</span>
+          <span class="brand-subtitle">Hospital Blood Support Network</span>
+        </span>
+      </a>
+
+      <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="Primary Navigation">
+        <a href="#need-blood" class="nav-link">Need Blood?</a>
+        <a href="#sos-requests" class="nav-link">SOS Requests</a>
+        <a href="#find-donors" class="nav-link">Find Donors</a>
+        <a href="#phc-blood-banks" class="nav-link">PHC &amp; Blood Banks</a>
+        <a href="#compatibility" class="nav-link">Compatibility</a>
+        <a href="#register-donor" class="btn btn-primary btn-nav">Become a Donor</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="pill pill-rose">Built for Agency, Tribal &amp; Remote Areas</span>
+          <h1 class="hero-title">Fast Blood Support When Every Minute Matters.</h1>
+          <p class="hero-desc">
+            Bridging the gap between remote hospitals, PHCs, and local volunteer blood donors. Post an urgent blood request, find compatible donors in your mandal, or check nearby hospital blood storage units — even on slow connections.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#need-blood" class="btn btn-primary btn-lg">Find Nearest Blood Center</a>
+            <a href="#sos-requests" class="btn btn-outline btn-lg">Post SOS Request</a>
+          </div>
+
+          <div class="hero-stats" aria-label="Live Network Summary">
+            <div class="stat-card">
+              <div class="stat-value" id="statUrgentCount">2</div>
+              <div class="stat-label">Urgent Requests</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="statDonorCount">7</div>
+              <div class="stat-label">Available Donors</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="statFacilityCount">4</div>
+              <div class="stat-label">PHCs &amp; Blood Units</div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="card quick-match-card" aria-label="Quick Emergency Match">
+          <h2 class="card-heading">Quick Emergency Match</h2>
+          <p class="card-subtext">
+            Select the blood group needed at the hospital to see compatible donors right away.
+          </p>
+
+          <div class="blood-grid" id="quickMatchGrid" role="group" aria-label="Select Blood Group">
+            <button type="button" class="blood-btn active" data-group="O+">O+</button>
+            <button type="button" class="blood-btn" data-group="O-">O-</button>
+            <button type="button" class="blood-btn" data-group="A+">A+</button>
+            <button type="button" class="blood-btn" data-group="A-">A-</button>
+            <button type="button" class="blood-btn" data-group="B+">B+</button>
+            <button type="button" class="blood-btn" data-group="B-">B-</button>
+            <button type="button" class="blood-btn" data-group="AB+">AB+</button>
+            <button type="button" class="blood-btn" data-group="AB-">AB-</button>
+          </div>
+
+          <div class="match-summary-box">
+            <div class="match-summary-row">
+              <span>Compatible Donor Groups:</span>
+              <strong id="quickCompatibleGroups">O+, O-</strong>
+            </div>
+            <div class="match-summary-row">
+              <span>Matching Available Donors:</span>
+              <strong id="quickMatchingCount">3 available</strong>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-primary btn-block" id="viewMatchingDonorsBtn">
+            View Matching Donors
+          </button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Section: Find Nearest Blood Center & How to Take Blood -->
+    <section id="need-blood" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">FOR PATIENTS &amp; FAMILIES</span>
+          <h2 class="section-title">Find Nearest Blood Center &amp; How to Take Blood</h2>
+          <p class="section-desc">
+            Need <span id="heroUnitsText">2</span> unit(s) of blood? Enter your blood group, units needed, and location to see which nearby center has enough stock and what documents to carry.
+          </p>
+        </div>
+
+        <div class="two-col-grid">
+          <!-- Left Card: Nearest Center Finder -->
+          <div class="card">
+            <h3 class="panel-title">1. Find Nearest Center With Your Blood Units</h3>
+            <p class="panel-subtitle">Centers with enough units and shortest distance appear at the top.</p>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="finderBloodGroup">Blood Group Needed</label>
+                <select id="finderBloodGroup" class="form-control">
+                  <option value="O+" selected>O+</option>
+                  <option value="O-">O-</option>
+                  <option value="A+">A+</option>
+                  <option value="A-">A-</option>
+                  <option value="B+">B+</option>
+                  <option value="B-">B-</option>
+                  <option value="AB+">AB+</option>
+                  <option value="AB-">AB-</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="finderUnits">Units Needed</label>
+                <input type="number" id="finderUnits" class="form-control" min="1" max="10" value="2" />
+              </div>
+            </div>
+
+            <div class="form-grid-2 align-end">
+              <div class="form-group">
+                <label for="finderLocation">Your Current Mandal / Area</label>
+                <select id="finderLocation" class="form-control">
+                  <option value="Paderu" selected>Paderu</option>
+                  <option value="Araku">Araku</option>
+                  <option value="Chintapalli">Chintapalli</option>
+                  <option value="Rampachodavaram">Rampachodavaram</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <button type="button" class="btn btn-outline btn-block" id="useGpsBtn">
+                  Use My GPS Location
+                </button>
+              </div>
+            </div>
+            <p class="gps-status" id="gpsStatus" aria-live="polite"></p>
+
+            <div id="nearestCentersList" class="nearest-list"></div>
+          </div>
+
+          <!-- Right Card: Checklist -->
+          <div class="card">
+            <h3 class="panel-title">2. How to Take Blood from the Blood Center</h3>
+            <p class="panel-subtitle">Before traveling to the blood bank, tick off these 4 required steps so your trip is not wasted:</p>
+
+            <div class="checklist" id="bloodChecklist">
+              <label class="checklist-item">
+                <input type="checkbox" class="step-checkbox" data-step="1" />
+                <span class="checklist-body">
+                  <strong>Step 1: Doctor's Blood Requisition Slip</strong>
+                  <span>Ask your PHC/Hospital doctor for a signed Blood Request Form mentioning blood group and exact units (e.g., <span id="checklistUnitsLabel">2 units</span>).</span>
+                </span>
+              </label>
+
+              <label class="checklist-item">
+                <input type="checkbox" class="step-checkbox" data-step="2" />
+                <span class="checklist-body">
+                  <strong>Step 2: Patient Blood Sample Tube (Cross-Match)</strong>
+                  <span>Carry the patient's sealed &amp; labeled blood sample vial from the hospital nurse for lab cross-matching.</span>
+                </span>
+              </label>
+
+              <label class="checklist-item">
+                <input type="checkbox" class="step-checkbox" data-step="3" />
+                <span class="checklist-body">
+                  <strong>Step 3: Govt ID / Aarogyasri / Replacement Donor</strong>
+                  <span>Bring patient ID + Ration/Aarogyasri/Tribal card (often free in Govt blood banks). Keep 1–2 family donors ready if replacement is asked.</span>
+                </span>
+              </label>
+
+              <label class="checklist-item">
+                <input type="checkbox" class="step-checkbox" data-step="4" />
+                <span class="checklist-body">
+                  <strong>Step 4: Insulated Cold Box for Transport</strong>
+                  <span>If taking blood back to another PHC, carry it only in a hospital cold-chain box (never in direct sunlight or warm bags).</span>
+                </span>
+              </label>
+            </div>
+
+            <div class="checklist-progress" id="checklistProgress">0 of 4 steps ready</div>
+
+            <div class="checklist-actions">
+              <button type="button" class="btn btn-teal" id="copyAttenderDetailsBtn">Copy Details for Attender</button>
+              <button type="button" class="btn btn-primary" id="stillShortSosBtn">Still Short? Post SOS</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: Urgent Hospital Blood Requests (SOS) -->
+    <section id="sos-requests" class="section section-alt">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <span class="eyebrow">EMERGENCY FEED</span>
+            <h2 class="section-title">Urgent Hospital Blood Requests</h2>
+            <p class="section-desc">
+              Active blood needs reported from area hospitals, CHCs, and PHCs. Call directly or share via WhatsApp/SMS.
+            </p>
+          </div>
+          <div class="filter-inline">
+            <select id="sosStatusFilter" class="form-control" aria-label="Filter SOS Requests">
+              <option value="active" selected>Active Requests</option>
+              <option value="fulfilled">Fulfilled Requests</option>
+              <option value="all">All Requests</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="sos-layout">
+          <div id="sosList" class="sos-list"></div>
+
+          <div class="card sos-form-card">
+            <h3 class="panel-title">Post an Emergency Blood Request</h3>
+            <p class="panel-subtitle">
+              Need blood at an agency hospital or PHC? Post here to alert nearby donors and generate a one-tap share message.
+            </p>
+
+            <form id="sosForm" novalidate>
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="sosPatientName">Patient Name *</label>
+                  <input type="text" id="sosPatientName" class="form-control" placeholder="e.g., Ramesh Korra" required />
+                </div>
+                <div class="form-group">
+                  <label for="sosBloodGroup">Blood Group Needed *</label>
+                  <select id="sosBloodGroup" class="form-control" required>
+                    <option value="">Select group</option>
+                    <option value="O+">O+</option>
+                    <option value="O-">O-</option>
+                    <option value="A+">A+</option>
+                    <option value="A-">A-</option>
+                    <option value="B+">B+</option>
+                    <option value="B-">B-</option>
+                    <option value="AB+">AB+</option>
+                    <option value="AB-">AB-</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="sosUnits">Units Required *</label>
+                  <input type="number" id="sosUnits" class="form-control" min="1" max="10" value="1" required />
+                </div>
+                <div class="form-group">
+                  <label for="sosUrgency">Urgency Level *</label>
+                  <select id="sosUrgency" class="form-control" required>
+                    <option value="Critical" selected>Critical (Immediate)</option>
+                    <option value="Urgent">Urgent (Today)</option>
+                    <option value="Scheduled">Scheduled (48 hrs)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="sosHospital">Hospital / PHC / CHC Name *</label>
+                <input type="text" id="sosHospital" class="form-control" placeholder="e.g., Area Hospital Paderu" required />
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="sosArea">Agency Area / Mandal *</label>
+                  <input type="text" id="sosArea" class="form-control" placeholder="e.g., Paderu / Araku / Rampachodavaram" required />
+                </div>
+                <div class="form-group">
+                  <label for="sosPhone">Attender Contact Number *</label>
+                  <input type="tel" id="sosPhone" class="form-control" placeholder="10-digit mobile number" required />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="sosNotes">Medical Case / Notes (optional)</label>
+                <input type="text" id="sosNotes" class="form-control" placeholder="e.g., Delivery emergency / Sickle cell / Accident" />
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-block">Publish SOS Blood Request</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: Find Local Blood Donors -->
+    <section id="find-donors" class="section">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <span class="eyebrow">VOLUNTEER NETWORK</span>
+            <h2 class="section-title">Find Local Blood Donors</h2>
+            <p class="section-desc">
+              Search verified volunteer donors across agency mandals. Enable compatible matching when an exact group isn't available nearby.
+            </p>
+          </div>
+          <a href="#register-donor" class="btn btn-outline">+ Register New Donor</a>
+        </div>
+
+        <div class="card filter-bar">
+          <div class="filter-bar-grid">
+            <div class="form-group">
+              <label for="donorBloodFilter">Needed Blood Group</label>
+              <select id="donorBloodFilter" class="form-control">
+                <option value="ALL" selected>All Blood Groups</option>
+                <option value="O+">O+</option>
+                <option value="O-">O-</option>
+                <option value="A+">A+</option>
+                <option value="A-">A-</option>
+                <option value="B+">B+</option>
+                <option value="B-">B-</option>
+                <option value="AB+">AB+</option>
+                <option value="AB-">AB-</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="donorAreaFilter">Agency Area / Mandal</label>
+              <input type="text" id="donorAreaFilter" class="form-control" placeholder="Search mandal or village..." />
+            </div>
+
+            <div class="checkbox-group">
+              <label class="inline-check">
+                <input type="checkbox" id="includeCompatibleCheck" checked />
+                <span>Include Compatible Donors</span>
+              </label>
+              <label class="inline-check">
+                <input type="checkbox" id="availableOnlyCheck" checked />
+                <span>Available Now Only</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <p class="results-count" id="donorResultsCount">Showing 7 volunteer donor(s) across all blood groups.</p>
+
+        <div id="donorsGrid" class="three-col-grid"></div>
+      </div>
+    </section>
+
+    <!-- Section: PHCs, Area Hospitals & Blood Storage Units -->
+    <section id="phc-blood-banks" class="section section-alt">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <span class="eyebrow">HOSPITAL DIRECTORY</span>
+            <h2 class="section-title">PHCs, Area Hospitals &amp; Blood Storage Units</h2>
+            <p class="section-desc">
+              Check blood storage unit stock status, transport distance, and emergency coordinator contacts in agency zones.
+            </p>
+          </div>
+          <div class="directory-controls">
+            <input type="text" id="facilitySearchInput" class="form-control" placeholder="Filter by hospital or mandal..." aria-label="Filter hospitals or mandals" />
+            <button type="button" class="btn btn-primary" id="openDailyStockBtn">Update Daily Blood Units</button>
+            <button type="button" class="btn btn-outline" id="openAddFacilityBtn">+ Add Hospital / Unit</button>
+          </div>
+        </div>
+
+        <div id="facilitiesGrid" class="three-col-grid"></div>
+      </div>
+    </section>
+
+    <!-- Section: Blood Compatibility & Agency Emergency Guide -->
+    <section id="compatibility" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">MEDICAL QUICK REFERENCE</span>
+          <h2 class="section-title">Blood Compatibility &amp; Agency Emergency Guide</h2>
+          <p class="section-desc">
+            Click any patient blood group below to verify safe donor compatibility before transporting patients across hilly or remote routes.
+          </p>
+        </div>
+
+        <div class="two-col-grid">
+          <div class="card">
+            <h3 class="panel-title">Interactive Compatibility Checker</h3>
+            <div class="form-group">
+              <label for="compatBloodSelect">Patient Blood Group:</label>
+              <select id="compatBloodSelect" class="form-control">
+                <option value="AB+" selected>AB+ (Universal Recipient)</option>
+                <option value="AB-">AB-</option>
+                <option value="A+">A+</option>
+                <option value="A-">A-</option>
+                <option value="B+">B+</option>
+                <option value="B-">B-</option>
+                <option value="O+">O+</option>
+                <option value="O-">O- (Universal Donor)</option>
+              </select>
+            </div>
+
+            <div class="compat-boxes">
+              <div class="compat-box">
+                <div class="compat-box-title">Can Receive Blood From</div>
+                <div class="compat-pills" id="canReceivePills"></div>
+              </div>
+              <div class="compat-box">
+                <div class="compat-box-title">Can Donate Blood To</div>
+                <div class="compat-pills" id="canDonatePills"></div>
+              </div>
+            </div>
+
+            <p class="compat-note">
+              <strong>Important:</strong> Always confirm blood group and cross-matching at the hospital laboratory or blood bank before transfusion.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3 class="panel-title">Why Agency Areas Struggle &amp; How This Helps</h3>
+            <ul class="guide-list">
+              <li>
+                <strong>Sickle Cell &amp; Maternal Emergencies:</strong> Remote agency areas frequently face sudden anemia, pregnancy complications, and sickle cell crises requiring fast O/B/A units.
+              </li>
+              <li>
+                <strong>Transport Delays:</strong> Knowing whether a nearby CHC Blood Storage Unit has stock prevents wasted hours traveling to district headquarters.
+              </li>
+              <li>
+                <strong>Local Mandal Volunteers:</strong> Building a village-level donor registry reduces dependence on distant city blood banks.
+              </li>
+              <li>
+                <strong>Low-Network Ready:</strong> This app works offline in your browser and generates pre-filled SMS / WhatsApp alerts for weak signal zones.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: Register as a Volunteer Donor -->
+    <section id="register-donor" class="section section-alt">
+      <div class="container">
+        <div class="two-col-grid register-layout">
+          <div>
+            <span class="eyebrow">SAVE LIVES LOCALLY</span>
+            <h2 class="section-title">Register as a Volunteer Donor</h2>
+            <p class="section-desc">
+              If you live or work in an agency mandal, your name in the local registry can save a neighbor, mother, or child during an emergency.
+            </p>
+
+            <div class="eligibility-card">
+              <h3>Basic Donor Eligibility</h3>
+              <ul>
+                <li>Age between 18 and 65 years</li>
+                <li>Weight at least 45 kg (or as advised by PHC doctor)</li>
+                <li>Minimum 3 months gap since last blood donation</li>
+                <li>No fever, active infection, or severe anemia</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card">
+            <form id="donorRegisterForm" novalidate>
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="regFullName">Full Name *</label>
+                  <input type="text" id="regFullName" class="form-control" placeholder="e.g., Sita Ramulu" required />
+                </div>
+                <div class="form-group">
+                  <label for="regBloodGroup">Blood Group *</label>
+                  <select id="regBloodGroup" class="form-control" required>
+                    <option value="">Select group</option>
+                    <option value="O+">O+</option>
+                    <option value="O-">O-</option>
+                    <option value="A+">A+</option>
+                    <option value="A-">A-</option>
+                    <option value="B+">B+</option>
+                    <option value="B-">B-</option>
+                    <option value="AB+">AB+</option>
+                    <option value="AB-">AB-</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="regArea">Mandal / Village *</label>
+                  <input type="text" id="regArea" class="form-control" placeholder="e.g., Chintapalli" required />
+                </div>
+                <div class="form-group">
+                  <label for="regPhone">Mobile Number *</label>
+                  <input type="tel" id="regPhone" class="form-control" placeholder="10-digit mobile number" required />
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="regAge">Age (18-65) *</label>
+                  <input type="number" id="regAge" class="form-control" min="18" max="65" value="25" required />
+                </div>
+                <div class="form-group">
+                  <label for="regAvailability">Current Availability *</label>
+                  <select id="regAvailability" class="form-control" required>
+                    <option value="Available Now" selected>Available Now</option>
+                    <option value="Resting">Resting (Recently Donated)</option>
+                  </select>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-block">Add Me to Donor Network</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>LifeDrop Agency</strong> — Hospital Blood Support Network for Rural &amp; Agency Areas.
+        <p class="footer-note">Offline-ready local browser storage. For medical emergencies, always coordinate with the nearest PHC / Area Hospital doctor.</p>
+      </div>
+      <div class="footer-actions">
+        <button type="button" class="btn btn-outline btn-sm" id="resetDemoDataBtn">Reset Demo Data</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal: Update Daily Hospital Blood Units -->
+  <div id="stockModal" class="modal-backdrop" hidden aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="stockModalTitle">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow">DAILY INVENTORY UPDATE</span>
+          <h3 id="stockModalTitle" class="modal-title">Update Hospital Blood Units</h3>
+        </div>
+        <button type="button" class="modal-close" id="closeStockModalBtn" aria-label="Close modal">&times;</button>
+      </div>
+
+      <form id="stockUpdateForm" novalidate>
+        <div class="form-group">
+          <label for="stockFacilitySelect">Select Hospital / PHC / Blood Bank *</label>
+          <select id="stockFacilitySelect" class="form-control" required></select>
+        </div>
+
+        <p class="panel-subtitle">Adjust today's available blood units for each blood group:</p>
+        <div id="stockEditorGrid" class="stock-editor-grid"></div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" id="cancelStockModalBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Today's Blood Units</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Add New Hospital / Blood Storage Unit -->
+  <div id="addFacilityModal" class="modal-backdrop" hidden aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="addFacilityModalTitle">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow">HOSPITAL DIRECTORY</span>
+          <h3 id="addFacilityModalTitle" class="modal-title">Add Hospital / Blood Unit</h3>
+        </div>
+        <button type="button" class="modal-close" id="closeAddFacilityModalBtn" aria-label="Close modal">&times;</button>
+      </div>
+
+      <form id="addFacilityForm" novalidate>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="newFacName">Hospital / PHC / CHC Name *</label>
+            <input type="text" id="newFacName" class="form-control" placeholder="e.g., PHC Hukumpeta" required />
+          </div>
+          <div class="form-group">
+            <label for="newFacType">Facility Type *</label>
+            <select id="newFacType" class="form-control" required>
+              <option value="24x7 Blood Bank">24x7 Blood Bank</option>
+              <option value="Blood Storage Unit" selected>Blood Storage Unit</option>
+              <option value="PHC Referral Point">PHC Referral Point</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="newFacMandal">Agency Mandal / Area *</label>
+            <input type="text" id="newFacMandal" class="form-control" list="mandalSuggestions" placeholder="e.g., Paderu / Hukumpeta" required />
+            <datalist id="mandalSuggestions">
+              <option value="Paderu"></option>
+              <option value="Araku"></option>
+              <option value="Chintapalli"></option>
+              <option value="Rampachodavaram"></option>
+            </datalist>
+          </div>
+          <div class="form-group">
+            <label for="newFacPhone">Desk Contact Number *</label>
+            <input type="tel" id="newFacPhone" class="form-control" placeholder="e.g., 08935250108" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="newFacZone">Zone / Route Note (optional)</label>
+          <input type="text" id="newFacZone" class="form-control" placeholder="e.g., Hukumpeta • 22 km from Paderu hub" />
+        </div>
+
+        <p class="panel-subtitle">Initial Blood Units Available Today:</p>
+        <div id="newFacilityStockGrid" class="stock-editor-grid"></div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" id="cancelAddFacilityModalBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Add Hospital Blood Unit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
